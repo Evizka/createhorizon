@@ -25,7 +25,16 @@ name = "createhorizon-harness"
 version = "0.1.0"
 dependencies = [
  "create-engine",
+ "create-math",
  "horizon-client-stub",
+]
+
+[[package]]
+name = "createhorizon-network-report"
+version = "0.1.0"
+dependencies = [
+ "create-kinetics",
+ "create-math",
 ]
 
 [[package]]

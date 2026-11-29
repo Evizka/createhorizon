@@ -12,5 +12,6 @@ name = "createhorizon_harness"
 path = "src/lib.rs"
 
 [dependencies]
-create-engine = { path = "../mixins/createhorizon_native/engine" }
-horizon-client-stub = { path = "horizon-client" }
+create-engine.workspace = true
+create-math.workspace = true
+horizon-client-stub.workspace = true

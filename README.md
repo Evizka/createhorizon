@@ -166,6 +166,34 @@ cargo test -p createhorizon-harness
 Это проверка, а не порт: стенд моделирует закреплённый API `horizon-client`,
 и все значения в его тестах — фикстуры самого мода.
 
+## Структура монорепозитория
+
+Один Cargo workspace (`Cargo.toml`) объединяет все пакеты. Внутренние пути
+объявлены один раз в `[workspace.dependencies]` и подключаются как
+`name.workspace = true`.
+
+| Путь | Роль |
+|---|---|
+| `mixins/createhorizon_native/engine` | `create-engine`: no_std ядро, общий пакет для всех |
+| `crates/create-math`, `crates/create-kinetics` | общие пакеты-фасады над `create-engine` |
+| `harness/` | приложение-стенд, тесты миксинов без Horizon |
+| `apps/network-report` | пример приложения: решает сеть 1 из README |
+| `content/`, `tools/`, `artifacts/` | данные мода и сборка `.hmod` / `.hnmod` |
+
+`create-math` — пример общего пакета: его импортируют два приложения,
+`createhorizon-harness` (тест `harness/tests/shared_package.rs`) и
+`createhorizon-network-report`. Тесты доказывают, что `create_math::Fx` — тот же
+тип, что и `create_engine::Fx`.
+
+Граф зависимостей ациклический: `create-engine` ← `create-math`,
+`create-kinetics` ← приложения. Харнесс подключает бандл через `include!`, это
+не ребро в графе крейтов.
+
+CI (`.github/workflows/ci.yml`): `lint` (fmt, clippy `-D warnings`) и
+`typecheck` (`cargo check --locked`) идут параллельно; `test` ждёт `typecheck`;
+`build` ждёт `test`, пересобирает `artifacts/` и проверяет, что они совпадают
+с закоммиченными. Кэш `target/` ключуется `Cargo.lock` и `rust-toolchain.toml`.
+
 ## Сборка native-варианта из исходников
 
 Для воспроизводимого локального build понадобятся Linux, Rust 1.95.0+, Git,

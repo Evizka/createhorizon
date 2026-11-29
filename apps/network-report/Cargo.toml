@@ -1,0 +1,16 @@
+[package]
+name = "createhorizon-network-report"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+description = "Example app: solves the README's first kinetic network with the shared create-math and create-kinetics packages"
+
+[[bin]]
+name = "network-report"
+path = "src/main.rs"
+
+[dependencies]
+create-kinetics.workspace = true
+create-math.workspace = true
