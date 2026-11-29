@@ -1,0 +1,23 @@
+[workspace]
+members = [
+    "crates/create-math",
+    "crates/create-kinetics",
+    "mixins/createhorizon_native/engine",
+    "harness",
+    "harness/horizon-client",
+    "apps/network-report",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+
+# Path aliases: each internal package is declared once here and consumed by
+# members with `name.workspace = true`. Changing a location edits one line.
+[workspace.dependencies]
+create-engine = { path = "mixins/createhorizon_native/engine" }
+create-math = { path = "crates/create-math" }
+create-kinetics = { path = "crates/create-kinetics" }
+horizon-client-stub = { path = "harness/horizon-client" }
